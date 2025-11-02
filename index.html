@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPal - Where Every Paw Finds Perfect Care</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(90deg, rgba(255,107,107,0.95) 0%, rgba(255,175,123,0.95) 50%, rgba(255,218,121,0.95) 100%);
+            box-shadow: 0 2px 15px rgba(255,107,107,0.3);
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-2px);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .login-btn {
+            background: white;
+            color: #FF6B6B;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero::before {
+            content: '🐾';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Walking Animals Animation */
+        .walking-pets {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .pet {
+            position: absolute;
+            font-size: 4rem;
+            bottom: 20px;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        .pet-1 {
+            left: -100px;
+            animation: walkRight1 8s;
+            animation-delay: 0.5s;
+        }
+
+        .pet-2 {
+            left: -100px;
+            animation: walkRight2 10s;
+            animation-delay: 2s;
+        }
+
+        .pet-3 {
+            left: -100px;
+            animation: walkRight3 9s;
+            animation-delay: 3.5s;
+        }
+
+        .pet-4 {
+            right: -100px;
+            animation: walkLeft1 8s;
+            animation-delay: 1s;
+        }
+
+        .pet-5 {
+            right: -100px;
+            animation: walkLeft2 11s;
+            animation-delay: 2.5s;
+        }
+
+        .pet-6 {
+            left: -100px;
+            animation: walkRight4 7s;
+            animation-delay: 4s;
+        }
+
+        @keyframes walkRight1 {
+            0% { 
+                left: -100px; 
+                transform: scaleX(1) translateY(0);
+            }
+            25% { 
+                transform: scaleX(1) translateY(-10px);
+            }
+            50% { 
+                transform: scaleX(1) translateY(0);
+            }
+            75% { 
+                transform: scaleX(1) translateY(-10px);
+            }
+            100% { 
+                left: 25%; 
+                transform: scaleX(1) translateY(0);
+            }
+        }
+
+        @keyframes walkRight2 {
+            0% { 
+                left: -100px; 
+                transform: scaleX(1) translateY(0);
+            }
+            25% { 
+                transform: scaleX(1) translateY(-15px);
+            }
+            50% { 
+                transform: scaleX(1) translateY(0);
+            }
+            75% { 
+                transform: scaleX(1) translateY(-15px);
+            }
+            100% { 
+                left: 50%; 
+                transform: scaleX(1) translateY(0);
+            }
+        }
+
+        @keyframes walkRight3 {
+            0% { 
+                left: -100px; 
+                transform: scaleX(1) translateY(0);
+            }
+            25% { 
+                transform: scaleX(1) translateY(-12px);
+            }
+            50% { 
+                transform: scaleX(1) translateY(0);
+            }
+            75% { 
+                transform: scaleX(1) translateY(-12px);
+            }
+            100% { 
+                left: 70%; 
+                transform: scaleX(1) translateY(0);
+            }
+        }
+
+        @keyframes walkRight4 {
+            0% { 
+                left: -100px; 
+                transform: scaleX(1) translateY(0);
+            }
+            25% { 
+                transform: scaleX(1) translateY(-8px);
+            }
+            50% { 
+                transform: scaleX(1) translateY(0);
+            }
+            75% { 
+                transform: scaleX(1) translateY(-8px);
+            }
+            100% { 
+                left: 15%; 
+                transform: scaleX(1) translateY(0);
+            }
+        }
+
+        @keyframes walkLeft1 {
+            0% { 
+                right: -100px; 
+                transform: scaleX(-1) translateY(0);
+            }
+            25% { 
+                transform: scaleX(-1) translateY(-10px);
+            }
+            50% { 
+                transform: scaleX(-1) translateY(0);
+            }
+            75% { 
+                transform: scaleX(-1) translateY(-10px);
+            }
+            100% { 
+                right: 30%; 
+                transform: scaleX(-1) translateY(0);
+            }
+        }
+
+        @keyframes walkLeft2 {
+            0% { 
+                right: -100px; 
+                transform: scaleX(-1) translateY(0);
+            }
+            25% { 
+                transform: scaleX(-1) translateY(-12px);
+            }
+            50% { 
+                transform: scaleX(-1) translateY(0);
+            }
+            75% { 
+                transform: scaleX(-1) translateY(-12px);
+            }
+            100% { 
+                right: 60%; 
+                transform: scaleX(-1) translateY(0);
+            }
+        }
+
+        /* Floating paw prints */
+        .paw-prints {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .paw-print {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: floatPaw 4s ease-in-out infinite;
+        }
+
+        .paw-print:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            animation-delay: 0s;
+        }
+
+        .paw-print:nth-child(2) {
+            left: 30%;
+            top: 40%;
+            animation-delay: 1s;
+        }
+
+        .paw-print:nth-child(3) {
+            left: 50%;
+            top: 30%;
+            animation-delay: 2s;
+        }
+
+        .paw-print:nth-child(4) {
+            left: 70%;
+            top: 50%;
+            animation-delay: 1.5s;
+        }
+
+        .paw-print:nth-child(5) {
+            left: 85%;
+            top: 25%;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes floatPaw {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                opacity: 0.3;
+                transform: translateY(-30px) rotate(15deg);
+            }
+        }
+
+        .hero-content {
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero-tagline {
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .pro-btn {
+            background: linear-gradient(135deg, #FFD93D 0%, #F7B801 100%);
+            color: #333;
+        }
+
+        .why-btn {
+            background: linear-gradient(135deg, #6BCF7F 0%, #4ECDC4 100%);
+            color: white;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 3rem;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 20px;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 2rem;
+            top: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal h2 {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB347 50%, #FFD93D 100%);
+            color: white;
+        }
+
+        .comparison-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .pricing {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .price-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-card .price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(253, 203, 110, 0.3);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(253, 203, 110, 0.5);
+        }
+
+        .benefit-card:nth-child(even) {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+        }
+
+        .benefit-card:nth-child(3n) {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        /* About Us */
+        .about {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 50%, #ff7675 100%);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #2d3436;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .stat-card .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* What to Expect */
+        .expect-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .expect-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .expect-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .expect-card:nth-child(2) {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+        }
+
+        .expect-card:nth-child(3) {
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+        }
+
+        .expect-card:nth-child(4) {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+        }
+
+        .expect-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+        }
+
+        .expect-card h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Services */
+        .services {
+            background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 50%, #fd79a8 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(116, 185, 255, 0.4);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(116, 185, 255, 0.6);
+            border: 3px solid #74b9ff;
+        }
+
+        .service-card:nth-child(2) {
+            box-shadow: 0 15px 40px rgba(253, 121, 168, 0.4);
+        }
+
+        .service-card:nth-child(2):hover {
+            border: 3px solid #fd79a8;
+            box-shadow: 0 20px 50px rgba(253, 121, 168, 0.6);
+        }
+
+        .service-card:nth-child(3) {
+            box-shadow: 0 15px 40px rgba(162, 155, 254, 0.4);
+        }
+
+        .service-card:nth-child(3):hover {
+            border: 3px solid #a29bfe;
+            box-shadow: 0 20px 50px rgba(162, 155, 254, 0.6);
+        }
+
+        .service-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .service-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+
+        .service-card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ECDC4;
+            font-weight: bold;
+        }
+
+        .service-btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB347 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .service-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Testimonials */
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(253, 203, 110, 0.4);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(253, 203, 110, 0.6);
+        }
+
+        .testimonial-card:nth-child(2) {
+            background: linear-gradient(135deg, #fab1a0 0%, #ff7675 100%);
+        }
+
+        .testimonial-card:nth-child(3) {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+        }
+
+        .testimonial-card:nth-child(3) .testimonial-text,
+        .testimonial-card:nth-child(3) .testimonial-author,
+        .testimonial-card:nth-child(3) .testimonial-service {
+            color: white;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .testimonial-service {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Booking Section */
+        .booking {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+        }
+
+        .booking .section-title {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .booking-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FFD93D 0%, #F7B801 100%);
+            color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 20px rgba(255, 217, 61, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .step-number:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .features-list li::before {
+            content: '✓ ';
+            color: #4ECDC4;
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #6BCF7F 0%, #4ECDC4 100%);
+            color: white;
+            padding: 1.5rem 4rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.5);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(78, 205, 196, 0.7);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB347 50%, #FFD93D 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cta-banner h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .cta-banner p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            background: white;
+            color: #FF6B6B;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .cta-primary:hover {
+            background: #f0f0f0;
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 3px solid white;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .cta-secondary:hover {
+            background: white;
+            color: #FF6B6B;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+            color: white;
+            padding: 3rem 5%;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            padding: 0.3rem 0;
+        }
+
+        .footer-section ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #FFB347;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .social-icons a {
+            color: white;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: linear-gradient(135deg, #FFB347 0%, #FF6B6B 100%);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            color: #bbb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                width: 95%;
+            }
+
+            .pricing {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🐾 PAWPAL</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="login-btn">Login / Sign Up</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Floating Paw Prints -->
+        <div class="paw-prints">
+            <div class="paw-print">🐾</div>
+            <div class="paw-print">🐾</div>
+            <div class="paw-print">🐾</div>
+            <div class="paw-print">🐾</div>
+            <div class="paw-print">🐾</div>
+        </div>
+
+        <!-- Walking Pets Animation -->
+        <div class="walking-pets">
+            <div class="pet pet-1">🐕</div>
+            <div class="pet pet-2">🐈</div>
+            <div class="pet pet-3">🐩</div>
+            <div class="pet pet-4">🐕‍🦺</div>
+            <div class="pet pet-5">🐈‍⬛</div>
+            <div class="pet pet-6">🦮</div>
+        </div>
+
+        <div class="hero-content">
+            <h1>PAWPAL</h1>
+            <p class="hero-tagline">"Where Every Paw Finds Perfect Care"</p>
+            <div class="hero-buttons">
+                <button class="hero-btn pro-btn" onclick="openModal('proModal')">🌟 PRO VERSION</button>
+                <button class="hero-btn why-btn" onclick="openModal('whyModal')">🐾 WHY PAWPAL?</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <p>Discover More ↓</p>
+        </div>
+    </section>
+
+    <!-- Pro Version Modal -->
+    <div id="proModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('proModal')">&times;</span>
+            <h2>🌟 Upgrade to PawPal Pro</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>FREE</th>
+                        <th>PRO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Vet/Groomer Search</td>
+                        <td>✅ Basic</td>
+                        <td>✅ Priority</td>
+                    </tr>
+                    <tr>
+                        <td>Appointments</td>
+                        <td>✅ Standard</td>
+                        <td>✅ Fast-track</td>
+                    </tr>
+                    <tr>
+                        <td>Emergency Support</td>
+                        <td>❌</td>
+                        <td>✅ 24/7</td>
+                    </tr>
+                    <tr>
+                        <td>Service Providers</td>
+                        <td>✅ Limited</td>
+                        <td>✅ Premium Access</td>
+                    </tr>
+                    <tr>
+                        <td>Appointment Reminders</td>
+                        <td>❌</td>
+                        <td>✅ SMS/Email</td>
+                    </tr>
+                    <tr>
+                        <td>Customer Support</td>
+                        <td>✅ Standard</td>
+                        <td>✅ Dedicated</td>
+                    </tr>
+                    <tr>
+                        <td>Health Tracking</td>
+                        <td>❌</td>
+                        <td>✅ Full Records</td>
+                    </tr>
+                    <tr>
+                        <td>Reviews</td>
+                        <td>✅ Basic</td>
+                        <td>✅ Verified</td>
+                    </tr>
+                    <tr>
+                        <td>Discounts</td>
+                        <td>❌</td>
+                        <td>✅ 10-20% Off</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="pricing">
+                <div class="price-card">
+                    <h3>Monthly</h3>
+                    <div class="price">$19.99</div>
+                    <p>per month</p>
+                    <button class="cta-button" style="margin-top: 1rem;">Choose Monthly</button>
+                </div>
+                <div class="price-card">
+                    <h3>Annual</h3>
+                    <div class="price">$199</div>
+                    <p>per year (Save 17%)</p>
+                    <button class="cta-button" style="margin-top: 1rem;">Choose Annual</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="cta-button">Start Free 30-Day Trial</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why PawPal Modal -->
+    <div id="whyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('whyModal')">&times;</span>
+            <h2>🐾 Why Choose PawPal?</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔍</div>
+                    <h3>Trusted Professionals</h3>
+                    <p>All vets, groomers, and sitters are verified and background-checked for your peace of mind.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⭐</div>
+                    <h3>Real Reviews</h3>
+                    <p>Authentic testimonials from real pet parents to help you make informed decisions.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>Easy Booking</h3>
+                    <p>Book appointments in under 2 minutes with our streamlined booking system.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden fees or surprises. Clear pricing displayed upfront.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏆</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Only top-rated professionals on our platform with continuous monitoring.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌍</div>
+                    <h3>Local & Nationwide</h3>
+                    <p>Find trusted services in your area or while traveling across the country.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="cta-button" onclick="closeModal('whyModal')">Get Started Today</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About PawPal 🐾</h2>
+        <div class="about-content">
+            <p>PawPal is your trusted companion in pet care, connecting loving pet owners with certified veterinarians, professional groomers, and reliable pet sitters. Founded with a passion for pets, we recognized the challenge pet parents face in finding quality, trustworthy care for their furry family members.</p>
+            
+            <p style="margin-top: 1.5rem;">Our mission is simple: make pet care accessible, reliable, and stress-free. With a network of verified professionals across the country, we ensure your pets receive the care they deserve while giving you peace of mind. From routine check-ups to emergency vet visits, spa-day grooming to weekend pet sitting—PawPal has you covered.</p>
+            
+            <p style="margin-top: 1.5rem;">Join thousands of happy pet parents who trust PawPal for all their pet care needs. Because every paw deserves perfect care.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">🐕</div>
+                <div class="stat-number">50,000+</div>
+                <div class="stat-label">Happy Pets Served</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👨‍⚕️</div>
+                <div class="stat-number">1,200+</div>
+                <div class="stat-label">Verified Professionals</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number">4.9/5</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏙️</div>
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Cities Covered</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What to Expect Section -->
+    <section class="expect">
+        <h2 class="section-title">What to Expect from PawPal ✨</h2>
+        <div class="expect-grid">
+            <div class="expect-card">
+                <div class="expect-icon">✅</div>
+                <h3>Verified Experts</h3>
+                <p>All professionals are background-checked, licensed, and insured. We continuously monitor quality to ensure the best care.</p>
+            </div>
+            <div class="expect-card">
+                <div class="expect-icon">📅</div>
+                <h3>Seamless Booking</h3>
+                <p>Real-time availability, instant confirmations, and flexible rescheduling make booking effortless.</p>
+            </div>
+            <div class="expect-card">
+                <div class="expect-icon">💎</div>
+                <h3>Transparent Experience</h3>
+                <p>Clear pricing with no surprises, detailed service descriptions, and open communication channels.</p>
+            </div>
+            <div class="expect-card">
+                <div class="expect-icon">🎧</div>
+                <h3>Exceptional Support</h3>
+                <p>24/7 customer service, emergency assistance, and satisfaction guaranteed for your peace of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Services We Offer 🐾</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Veterinary Care</h3>
+                <ul>
+                    <li>Wellness exams & check-ups</li>
+                    <li>Vaccinations & preventive care</li>
+                    <li>Emergency & urgent care</li>
+                    <li>Surgery & dental procedures</li>
+                    <li>Specialized treatments</li>
+                </ul>
+                <button class="service-btn">Find a Vet</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✂️</div>
+                <h3>Professional Grooming</h3>
+                <ul>
+                    <li>Full grooming & styling</li>
+                    <li>Bathing & nail trimming</li>
+                    <li>De-shedding treatments</li>
+                    <li>Ear & teeth cleaning</li>
+                    <li>Spa packages available</li>
+                </ul>
+                <button class="service-btn">Book Grooming</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Pet Sitting & Walking</h3>
+                <ul>
+                    <li>In-home pet sitting</li>
+                    <li>Daily dog walking</li>
+                    <li>Overnight boarding</li>
+                    <li>Drop-in visits</li>
+                    <li>Pet transportation</li>
+                </ul>
+                <button class="service-btn">Find a Sitter</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">What Pet Parents Are Saying 💬</h2>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-img">🐕</div>
+                    <div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"PawPal saved us during an emergency! Found a vet in minutes when Max had an allergic reaction. Forever grateful!"</p>
+                <p class="testimonial-author">Sarah J. & Max</p>
+                <p class="testimonial-service">Veterinary Service | Seattle, WA</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-img">🐱</div>
+                    <div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Best grooming experience ever! Luna looks stunning and the groomer was so gentle with her. Booking was super easy!"</p>
+                <p class="testimonial-author">Michael R. & Luna</p>
+                <p class="testimonial-service">Grooming Service | Austin, TX</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-img">🐕</div>
+                    <div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"We travel frequently and PawPal's sitters are lifesavers! Bella is always happy and well cared for. Highly recommend!"</p>
+                <p class="testimonial-author">Amanda & Tom K. with Bella</p>
+                <p class="testimonial-service">Pet Sitting | Miami, FL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <h2 class="section-title">Book Your Service in 3 Simple Steps 📅</h2>
+        <div class="booking-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Choose Service</h3>
+                <p>Select from Veterinary Care, Grooming, or Pet Sitting</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Select Provider</h3>
+                <p>View profiles, ratings, reviews, and availability</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Confirm & Book</h3>
+                <p>Choose date/time and complete your booking</p>
+            </div>
+        </div>
+
+        <ul class="features-list">
+            <li>Real-time availability</li>
+            <li>Secure payment options</li>
+            <li>Instant confirmation</li>
+            <li>Easy rescheduling</li>
+            <li>Automated reminders</li>
+        </ul>
+
+        <div style="text-align: center;">
+            <a href="#" class="cta-button">📅 BOOK A SERVICE NOW</a>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <h2>Ready to Give Your Pet the Best Care?</h2>
+        <p>Join thousands of happy pet parents using PawPal</p>
+        <div class="cta-buttons">
+            <button class="cta-button cta-primary">Book a Service</button>
+            <button class="cta-button cta-secondary">Try Pro Free for 30 Days</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>PAWPAL</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>SERVICES</h3>
+                <ul>
+                    <li><a href="#">Find a Vet</a></li>
+                    <li><a href="#">Book Grooming</a></li>
+                    <li><a href="#">Find a Sitter</a></li>
+                    <li><a href="#">Emergency Care</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>FOR PROFESSIONALS</h3>
+                <ul>
+                    <li><a href="#">Join as a Vet</a></li>
+                    <li><a href="#">Join as a Groomer</a></li>
+                    <li><a href="#">Join as a Sitter</a></li>
+                    <li><a href="#">Partner Program</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>SUPPORT</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Terms & Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CONNECT</h3>
+                <div class="social-icons">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 PawPal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'all 0.6s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
